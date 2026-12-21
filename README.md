@@ -4,7 +4,7 @@
 
 **Решение по эксперименту** — оставить v1 в Production. У v2 выше F1 (0,695 против 0,527), но по основной метрике accuracy разница статистически незначима (p = 0,0973 при α = 0,05).
 
-[Отчёт с выводами и скриншотами](reports/REPORT.md) · [Код DAG](dags/credit_pipeline.py) · [Результаты A/B](reports/ab.json) · [Скриншоты](reports/screenshots)
+[Презентация, 11 слайдов (PDF)](reports/credit-g-mlops.pdf) · [Отчёт с выводами и скриншотами](reports/REPORT.md) · [Код DAG](dags/credit_pipeline.py) · [Результаты A/B](reports/ab.json) · [Скриншоты](reports/screenshots)
 
 ![Два запуска Airflow](reports/screenshots/airflow.png)
 
