@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "stage": "Production",
+  "run_id": "2a8fa48dcce1463ba6bc083b74a97317",
+  "validation": {
+    "accuracy": 0.7,
+    "precision": 0.6666666666666666,
+    "recall": 0.5,
+    "f1": 0.5714285714285714,
+    "roc_auc": 0.7441666666666666,
+    "matrix": [
+      [
+        50,
+        10
+      ],
+      [
+        20,
+        20
+      ]
+    ]
+  },
+  "algorithm": "LogisticRegression",
+  "class_weight": "balanced"
+}

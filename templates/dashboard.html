@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>credit-g · Результаты эксперимента</title>
+<style>
+body{margin:0 auto;max-width:1060px;font:20px/1.45 Arial,sans-serif;background:#f0f4f7;color:#142d42}
+section{background:white;margin:32px auto;padding:32px 40px}h2{margin:0 0 16px;font-size:30px}
+p{margin:16px 0 0;color:#405872} table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #d5dfe4}th{background:#14364b;color:white;font-weight:500}
+td:first-child,th:first-child{text-align:left}tr:last-child td,#automl tr:nth-child(2) td{background:#e0f4ed;color:#075946;font-weight:bold}
+#automl tr:last-child td{background:none;color:inherit;font-weight:400}
+</style>
+{% macro pct(v) %}{{ "%.1f"|format(v*100) }}%{% endmacro %}
+<section id="fairness">
+<h2>Ошибки по группам пола · модель v{{m.version}}</h2>
+<table><tr><th>Группа</th><th>Заявки</th><th>Класс bad</th><th>Прогноз bad</th><th>TPR</th><th>FPR</th></tr>
+{% for key, name in [('female','Женщины'), ('male','Мужчины'),('abs_gap','Разрыв')] %}
+{% set r=m.fairness[key] %}
+<tr><td>{{name}}</td><td>{{r.n}}</td><td>{{r.bad}}</td>
+{% for col in ['flagged','tpr','fpr'] %}<td>{{"%.2f"|format(100*r[col])}}{{' п.п.' if key=='abs_gap' else '%'}}</td>{% endfor %}</tr>
+{% endfor %}</table>
+<p>TPR показывает долю выявленных рисков, FPR показывает долю ложных тревог.</p>
+</section>
+{% if rows %}<section id="automl">
+<h2>PyCaret · средние метрики по пяти блокам</h2>
+<table><tr><th>Алгоритм</th><th>Accuracy</th><th>ROC-AUC</th><th>Recall</th><th>F1</th></tr>
+{% for row in rows %}<tr><td>{{row.Model}}</td>{% for k in ['Accuracy','AUC','Recall','F1'] %}<td>{{"%.4f"|format(row[k])}}</td>{% endfor %}</tr>{% endfor %}</table>
+</section>{% endif %}
+{% if ab %}<section id="ab">
+<h2>Flask · A/B-тест на отложенных заявках</h2>
+<table><tr><th>Версия</th><th>Заявки</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr>
+{% for name,r in ab.arms.items() %}<tr><td>{{name}} (v{{r.version}})</td><td>{{r.n}}</td>
+{% for k in ['accuracy','precision','recall','f1','roc_auc'] %}<td>{{"%.4f"|format(r[k])}}</td>{% endfor %}</tr>{% endfor %}</table>
+<p>Сравнение долей верных ответов по критерию {{ab.test}}, p = {{"%.4f"|format(ab.p_value)}}.</p>
+</section>
+<section id="cost">
+<h2>Ошибки и условные потери на 100 заявок</h2>
+<table><tr><th>Версия</th><th>TN</th><th>FP</th><th>FN</th><th>TP</th><th>Одобрение</th><th>Потери</th></tr>
+{% for name,r in ab.arms.items() %}<tr><td>{{name}} (v{{r.version}})</td>{% for pair in r.matrix %}{% for v in pair %}<td>{{v}}</td>{% endfor %}{% endfor %}<td>{{pct(r.approval_rate)}}</td><td>{{"%.1f"|format(r.cost_per_100)}}</td></tr>{% endfor %}</table>
+<p>Один пропуск риска (FN) стоит 5 условных единиц, одна ложная тревога (FP) стоит 1.</p>
+</section>{% endif %}
+</html>

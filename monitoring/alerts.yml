@@ -1,0 +1,16 @@
+groups:
+  - name: credit-scoring
+    rules:
+      - alert: CreditF1Low
+        expr: credit_f1 < 0.60
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "F1 ниже 0,60 у модели v{{ $labels.version }}"
+          description: "Текущее значение {{ $value | printf \"%.3f\" }}. Проверьте дрейф и полноту разметки."
+      - alert: CreditExporterDown
+        expr: up{job="credit-g"} == 0
+        for: 30s
+        labels:
+          severity: critical

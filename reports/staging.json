@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "stage": "Staging",
+  "run_id": "7c50b1d3b0cd42c8be1288ffbb37bf1e",
+  "validation": {
+    "accuracy": 0.62,
+    "precision": 0.5217391304347826,
+    "recall": 0.6,
+    "f1": 0.5581395348837209,
+    "roc_auc": 0.6679166666666666,
+    "matrix": [
+      [
+        38,
+        22
+      ],
+      [
+        16,
+        24
+      ]
+    ]
+  },
+  "algorithm": "LogisticRegression",
+  "C": 1.0,
+  "class_weight": null,
+  "dual": false,
+  "fit_intercept": true,
+  "intercept_scaling": 1,
+  "l1_ratio": null,
+  "max_iter": 1000,
+  "multi_class": "auto",
+  "n_jobs": null,
+  "penalty": "l2",
+  "random_state": 42,
+  "solver": "lbfgs",
+  "tol": 0.0001,
+  "verbose": 0,
+  "warm_start": false
+}

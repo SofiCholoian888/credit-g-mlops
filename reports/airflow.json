@@ -1,0 +1,62 @@
+[
+  {
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "task_id": "monitor_drift",
+    "state": "success"
+  },
+  {
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "task_id": "check_psi",
+    "state": "success"
+  },
+  {
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "task_id": "pycaret_automl",
+    "state": "success"
+  },
+  {
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "task_id": "register_staging",
+    "state": "success"
+  },
+  {
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "task_id": "flask_ab",
+    "state": "success"
+  },
+  {
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "task_id": "evaluate_and_promote",
+    "state": "success"
+  },
+  {
+    "run_id": "manual__2025-01-03T00:00:00+00:00",
+    "task_id": "monitor_drift",
+    "state": "success"
+  },
+  {
+    "run_id": "manual__2025-01-03T00:00:00+00:00",
+    "task_id": "check_psi",
+    "state": "skipped"
+  },
+  {
+    "run_id": "manual__2025-01-03T00:00:00+00:00",
+    "task_id": "pycaret_automl",
+    "state": "skipped"
+  },
+  {
+    "run_id": "manual__2025-01-03T00:00:00+00:00",
+    "task_id": "register_staging",
+    "state": "skipped"
+  },
+  {
+    "run_id": "manual__2025-01-03T00:00:00+00:00",
+    "task_id": "flask_ab",
+    "state": "skipped"
+  },
+  {
+    "run_id": "manual__2025-01-03T00:00:00+00:00",
+    "task_id": "evaluate_and_promote",
+    "state": "skipped"
+  }
+]
